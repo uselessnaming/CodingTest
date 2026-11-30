@@ -3,7 +3,6 @@ package 프로그래머스
 class ReportedResult {
     fun solution(id_list: Array<String>, report: Array<String>, k: Int): IntArray {
         val reported = id_list.associateWith { mutableSetOf<String>() }
-            .toMutableMap()
         val answer = id_list.associateWith { 0 }
             .toMutableMap()
 
@@ -21,5 +20,14 @@ class ReportedResult {
         }
 
         return answer.values.toIntArray()
+    }
+
+    fun solutionWithChaining(id_list: Array<String>, report: Array<String>, k: Int): IntArray {
+        val pairs = report.distinct().map { it.split(' ').let { (u, t) -> u to t } }
+        val banned = pairs.groupingBy { it.second }.eachCount()
+            .filterValues { it >= k }.keys
+        val count = pairs.filter { it.second in banned }
+            .groupingBy { it.first }.eachCount()
+        return id_list.map{ count[it] ?: 0 }.toIntArray()
     }
 }
