@@ -1,0 +1,60 @@
+package 프로그래머스
+
+class ArcheryCompetition {
+    private lateinit var info: IntArray
+    private val score = (MAX downTo MIN).toList()
+    private var gap = 0
+    private var answer = intArrayOf()
+
+    fun solution(n: Int, info: IntArray): IntArray {
+        this.info = info
+        dfs(n, IntArray(n), BooleanArray(n))
+        return answer
+    }
+
+    private fun dfs(remain: Int, ryanScore: IntArray, used: BooleanArray) {
+        if (remain <= 0) {
+            var apeach = 0
+            var ryan = 0
+
+            for (i in info.indices) {
+                if (ryanScore[i] == MIN && info[i] == MIN) continue
+                if (ryanScore[i] > info[i]) ryan += score[i]
+                else apeach += score[i]
+            }
+
+            if (ryan > apeach) {
+                if (ryan - apeach >= gap) {
+                    answer = ryanScore
+                    gap = ryan - apeach
+                }
+            }
+        }
+
+        for (i in info.indices) {
+            if (used[i]) continue
+            used[i] = true
+
+            var arrow = remain
+            val r = ryanScore.copyOf()
+
+            if (arrow > info[i]) {
+                arrow -= info[i] + 1
+                r[i] += info[i] + 1
+            }
+
+            if (i == MAX) {
+                r[i] = arrow
+                arrow = MIN
+            }
+
+            dfs(arrow, r, used)
+            used[i] = false
+        }
+    }
+
+    companion object {
+        const val MAX = 10
+        const val MIN = 0
+    }
+}
