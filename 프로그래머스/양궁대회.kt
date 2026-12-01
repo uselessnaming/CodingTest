@@ -29,6 +29,8 @@ class ArcheryCompetition {
                     gap = ryan - apeach
                 }
             }
+
+            return
         }
 
         for (i in info.indices) {
