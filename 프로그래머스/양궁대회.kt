@@ -8,7 +8,7 @@ class ArcheryCompetition {
 
     fun solution(n: Int, info: IntArray): IntArray {
         this.info = info
-        dfs(n, IntArray(n), BooleanArray(n))
+        dfs(n, IntArray(MAX + 1), BooleanArray(MAX + 1))
         return if (answer.isEmpty()) intArrayOf(-1) else answer
     }
 
