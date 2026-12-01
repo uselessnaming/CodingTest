@@ -45,7 +45,7 @@ class ArcheryCompetition {
                 r[i] += info[i] + 1
             }
 
-            if (i == MAX) {
+            if (i == info.lastIndex) {
                 r[i] = arrow
                 arrow = MIN
             }
