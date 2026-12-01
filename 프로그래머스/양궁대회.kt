@@ -9,7 +9,7 @@ class ArcheryCompetition {
     fun solution(n: Int, info: IntArray): IntArray {
         this.info = info
         dfs(n, IntArray(n), BooleanArray(n))
-        return answer
+        return if (answer.isEmpty()) intArrayOf(-1) else answer
     }
 
     private fun dfs(remain: Int, ryanScore: IntArray, used: BooleanArray) {
