@@ -27,7 +27,7 @@ class ArcheryCompetition {
                 val diff = ryan - apeach
                 if (diff > gap || (diff == gap && isMoreLow(ryanScore, answer))) {
                     answer = ryanScore
-                    gap = ryan - apeach
+                    gap = diff
                 }
             }
 
