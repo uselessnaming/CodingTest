@@ -24,7 +24,8 @@ class ArcheryCompetition {
             }
 
             if (ryan > apeach) {
-                if (ryan - apeach >= gap) {
+                val diff = ryan - apeach
+                if (diff > gap || (diff == gap && isMoreLow(ryanScore, answer))) {
                     answer = ryanScore
                     gap = ryan - apeach
                 }
@@ -46,13 +47,18 @@ class ArcheryCompetition {
             }
 
             if (i == info.lastIndex) {
-                r[i] = arrow
+                r[i] += arrow
                 arrow = MIN
             }
 
             dfs(arrow, r, used)
             used[i] = false
         }
+    }
+
+    private fun isMoreLow(a: IntArray, b: IntArray): Boolean {
+        for (i in MAX downTo MIN) if (a[i] != b[i]) return a[i] > b[i]
+        return false
     }
 
     companion object {
