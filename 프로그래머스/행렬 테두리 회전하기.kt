@@ -29,7 +29,7 @@ class ArrayRotation {
     private fun rotate(r1: Int, c1: Int, r2: Int, c2: Int): Int {
         val moves = mutableSetOf<Int>()
 
-        var tmp = board[r1][c1]
+        val tmp = board[r1][c1]
         moves.add(tmp)
 
         for (rIdx in r1 + 1..r2) {
