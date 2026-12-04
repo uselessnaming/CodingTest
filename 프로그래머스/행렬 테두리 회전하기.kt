@@ -47,7 +47,7 @@ class ArrayRotation {
             moves.add(board[rIdx - 1][c2])
         }
 
-        for (cIdx in c2 downTo c1 + 1) {
+        for (cIdx in c2 downTo c1 + 2) {
             board[r1][cIdx] = board[r1][cIdx - 1]
             moves.add(board[r1][cIdx - 1])
         }
