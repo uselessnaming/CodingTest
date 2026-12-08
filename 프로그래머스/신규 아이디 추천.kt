@@ -9,7 +9,7 @@ class RecommendationNewId {
         val step3 = step2.replace(regex3, POINT.toString())
         val step4 = step3.trim(POINT)
         val step5 = step4.ifEmpty { EMPTY_ALPHA }
-        val step6 = if (step5.length >= MAX_LETTER_NUMBER) step5.take(MAX_LETTER_NUMBER - 1) else step5
+        val step6 = step5.take(MAX_LETTER_NUMBER - 1)
         val step6next = step6.trim(POINT)
         val step7 = step6next.padEnd(MAX_LETTER_NUMBER, step6next.last())
 
