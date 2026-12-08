@@ -11,14 +11,7 @@ class RecommendationNewId {
         val step5 = step4.ifEmpty { EMPTY_ALPHA }
         val step6 = if (step5.length >= MAX_LETTER_NUMBER) step5.take(MAX_LETTER_NUMBER - 1) else step5
         val step6next = step6.trim(POINT)
-        var step7 = step6next
-
-        if (step7.length <= MIN_LETTER_NUMBER) {
-            val letter = step7.last()
-            while(step7.length < MIN_LETTER_NUMBER + 1) {
-                step7 += letter.toString()
-            }
-        }
+        val step7 = step6next.padEnd(MAX_LETTER_NUMBER, step6next.last())
 
         return step7
     }
@@ -26,7 +19,7 @@ class RecommendationNewId {
     companion object {
         val availableSymbol = listOf('.', '-', '_')
         const val MAX_LETTER_NUMBER = 16
-        const val MIN_LETTER_NUMBER = 2
+        const val MIN_LETTER_NUMBER = 3
         const val POINT = '.'
         const val BLANK = ""
         const val EMPTY_ALPHA = "a"
