@@ -2,9 +2,10 @@ package 프로그래머스
 
 class RecommendationNewId {
     fun solution(new_id: String): String {
+        val regex2 = Regex("[^a-z0-9._-]")
         val regex3 = Regex("[$POINT]+")
         val step1 = new_id.lowercase()
-        val step2 = step1.filter{ it.isLetter() || it.isDigit() || it in availableSymbol }
+        val step2 = step1.replace(regex2, BLANK)
         val step3 = step2.replace(regex3, POINT.toString())
         val step4 = step3.trim(POINT)
         val step5 = step4.ifEmpty { EMPTY_ALPHA }
@@ -27,6 +28,7 @@ class RecommendationNewId {
         const val MAX_LETTER_NUMBER = 16
         const val MIN_LETTER_NUMBER = 2
         const val POINT = '.'
+        const val BLANK = ""
         const val EMPTY_ALPHA = "a"
     }
 }
