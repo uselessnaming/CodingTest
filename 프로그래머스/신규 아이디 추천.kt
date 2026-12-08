@@ -10,8 +10,8 @@ class RecommendationNewId {
         val step4 = step3.trim(POINT)
         val step5 = step4.ifEmpty { EMPTY_ALPHA }
         val step6 = step5.take(MAX_LETTER_NUMBER - 1)
-        val step6next = step6.trim(POINT)
-        val step7 = step6next.padEnd(MIN_LETTER_NUMBER, step6next.last())
+        val step6trimmed = step6.trim(POINT)
+        val step7 = step6trimmed.padEnd(MIN_LETTER_NUMBER, step6trimmed.last())
 
         return step7
     }
