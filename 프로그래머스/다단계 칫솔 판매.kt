@@ -9,7 +9,7 @@ class MultiLevelSales {
         setParent(enroll, referral)
         calculateFee(seller, amount)
 
-        return enroll.map{ employee -> employees[employee]!! }.toIntArray()
+        return enroll.map { employee -> employees[employee]!! }.toIntArray()
     }
 
     private fun setEmployees(enroll: Array<String>) {
