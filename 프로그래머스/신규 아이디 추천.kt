@@ -17,9 +17,7 @@ class RecommendationNewId {
     }
 
     companion object {
-        val availableSymbol = listOf('.', '-', '_')
         const val MAX_LETTER_NUMBER = 16
-        const val MIN_LETTER_NUMBER = 3
         const val POINT = '.'
         const val BLANK = ""
         const val EMPTY_ALPHA = "a"
