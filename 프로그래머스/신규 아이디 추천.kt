@@ -11,13 +11,14 @@ class RecommendationNewId {
         val step5 = step4.ifEmpty { EMPTY_ALPHA }
         val step6 = step5.take(MAX_LETTER_NUMBER - 1)
         val step6next = step6.trim(POINT)
-        val step7 = step6next.padEnd(MAX_LETTER_NUMBER, step6next.last())
+        val step7 = step6next.padEnd(MIN_LETTER_NUMBER, step6next.last())
 
         return step7
     }
 
     companion object {
         const val MAX_LETTER_NUMBER = 16
+        const val MIN_LETTER_NUMBER = 3
         const val POINT = '.'
         const val BLANK = ""
         const val EMPTY_ALPHA = "a"
