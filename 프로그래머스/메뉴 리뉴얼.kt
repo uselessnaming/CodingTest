@@ -9,7 +9,7 @@ class RenewalMenu {
             val counts = combs.groupingBy{it}
                 .eachCount()
 
-            val maxCount = counts.maxByOrNull { it.value }?.value ?: continue
+            val maxCount = counts.values.maxOrNull()
 
             if (maxCount == 1) continue
 
