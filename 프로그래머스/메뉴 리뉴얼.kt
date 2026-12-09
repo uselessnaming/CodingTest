@@ -25,11 +25,9 @@ class RenewalMenu {
     }
 
     private fun getAllCombinations(n: Int, orders: Array<String>) {
-        val comb = mutableListOf<String>()
-
         fun splitOrder(targetLen: Int, curIdx: Int, cur: String, order: String) {
             if (cur.length == targetLen) {
-                comb.add(cur)
+                combs.add(cur)
                 return
             }
 
@@ -48,8 +46,6 @@ class RenewalMenu {
             }
 
             splitOrder(n, -1, "", sortedOrder)
-            combs.addAll(comb)
-            comb.clear()
         }
     }
 }
