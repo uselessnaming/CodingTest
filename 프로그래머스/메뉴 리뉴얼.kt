@@ -41,9 +41,9 @@ class RenewalMenu {
             }
         }
 
-        for (idx in orders.indices) {
-            if (orders[idx].length < n) continue
-            val sortedOrder = orders[idx].toList().sorted().joinToString("")
+        for (order in orders) {
+            if (order.length < n) continue
+            val sortedOrder = order.toList().sorted().joinToString("")
 
             splitOrder(n, -1, 0, sortedOrder)
         }
