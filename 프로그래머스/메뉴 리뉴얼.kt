@@ -1,15 +1,11 @@
 package 프로그래머스
 
 class RenewalMenu {
-    private val combs = mutableListOf<String>()
-
     fun solution(orders: Array<String>, course: IntArray): Array<String> {
         val answer = mutableListOf<String>()
 
         for (c in course) {
-            combs.clear()
-
-            getAllCombinations(c, orders)
+            val combs = getAllCombinations(c, orders)
             val counts = combs.groupingBy{it}
                 .eachCount()
 
@@ -24,7 +20,9 @@ class RenewalMenu {
         return answer.sorted().toTypedArray()
     }
 
-    private fun getAllCombinations(n: Int, orders: Array<String>) {
+    private fun getAllCombinations(n: Int, orders: Array<String>): List<String> {
+        val combs = mutableListOf<String>()
+
         fun splitOrder(targetLen: Int, curIdx: Int, cur: String, order: String) {
             if (cur.length == targetLen) {
                 combs.add(cur)
@@ -47,5 +45,7 @@ class RenewalMenu {
 
             splitOrder(n, -1, "", sortedOrder)
         }
+
+        return combs
     }
 }
