@@ -36,12 +36,7 @@ class RenewalMenu {
 
         for (order in orders) {
             val sortedOrder = order.toList().sorted().joinToString("")
-            if (order.length < n) {
-                continue
-            } else if (order.length == n) {
-                combs.add(sortedOrder)
-                continue
-            }
+            if (order.length < n) continue
 
             splitOrder(n, -1, "", sortedOrder)
         }
