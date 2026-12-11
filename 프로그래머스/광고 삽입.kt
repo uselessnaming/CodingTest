@@ -4,7 +4,7 @@ class InsertionAdvertisement {
     fun solution(play_time: String, adv_time: String, logs: Array<String>): String {
         val playTime = play_time.toTimeOnlySecond()
         val advTime = adv_time.toTimeOnlySecond()
-        val alltime = IntArray(playTime + 1)
+        val alltime = LongArray(playTime + 1)
 
         for (log in logs) {
             val (startTime, endTime) = log.split("-").map{ it.toTimeOnlySecond() }
@@ -15,7 +15,7 @@ class InsertionAdvertisement {
 
         for (t in 1..playTime) { alltime[t] += alltime[t - 1] }
 
-        var sum = alltime.slice(0 until advTime).fold(0L) { a, b -> a + b }
+        var sum = alltime.slice(0 until advTime).sum()
         var max = sum
         var answer = 0
         for (i in 1..playTime - advTime) {
