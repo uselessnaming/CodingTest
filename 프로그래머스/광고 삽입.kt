@@ -43,14 +43,8 @@ class InsertionAdvertisement {
         return "%02d:%02d:%02d".format(hour, minute, second)
     }
 
-    private fun Int.formatTime(): String = this.toString().padStart(2, '0')
-
     companion object {
         const val HOUR_TO_MINUTE = 60
         const val MINUTE_TO_SECOND = 60
-        const val MAX_HOUR = 99
-        const val MAX_MINUTE = 59
-
-        const val DEFAULT = "00:00:00"
-    }
+   }
 }
