@@ -15,11 +15,11 @@ class InsertionAdvertisement {
 
         for (t in 1..playTime) { alltime[t] += alltime[t - 1] }
 
-        var sum = alltime.slice(0..advTime).fold(0L) { a, b -> a + b }
+        var sum = alltime.slice(0 until advTime).fold(0L) { a, b -> a + b }
         var max = sum
         var answer = 0
         for (i in 1..playTime - advTime) {
-            sum = sum + alltime[i + advTime - 1] - alltime[i - 1]
+            sum = sum + alltime[i + advTime - 1] - alltime[i]
 
             if (sum > max) {
                 answer = i
