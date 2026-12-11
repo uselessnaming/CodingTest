@@ -32,7 +32,7 @@ class InsertionAdvertisement {
 
     private fun String.toTimeOnlySecond(): Int {
         val (hour, minute, second) = this.split(":").map{ it.toInt() }
-        return (hour * HOUR_TO_MINUTE * MINUTE_TO_SECOND) + (HOUR_TO_MINUTE * minute) + second
+        return (hour * HOUR_TO_MINUTE * MINUTE_TO_SECOND) + (MINUTE_TO_SECOND * minute) + second
     }
 
     private fun Int.toTimeStamp(): String {
