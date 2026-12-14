@@ -4,22 +4,22 @@ class InsertionAdvertisement {
     fun solution(play_time: String, adv_time: String, logs: Array<String>): String {
         val playTime = play_time.toTimeOnlySecond()
         val advTime = adv_time.toTimeOnlySecond()
-        val alltime = LongArray(playTime + 1)
+        val viewers = LongArray(playTime + 1)
 
         for (log in logs) {
             val (startTime, endTime) = log.split("-").map{ it.toTimeOnlySecond() }
 
-            alltime[startTime]++
-            alltime[endTime]--
+            viewers[startTime]++
+            viewers[endTime]--
         }
 
-        for (t in 1..playTime) { alltime[t] += alltime[t - 1] }
+        for (t in 1..playTime) { viewers[t] += viewers[t - 1] }
 
-        var sum = alltime.slice(0 until advTime).sum()
+        var sum = viewers.slice(0 until advTime).sum()
         var max = sum
         var answer = 0
         for (i in 1..playTime - advTime) {
-            sum = sum + alltime[i + advTime - 1] - alltime[i]
+            sum = sum + viewers[i + advTime - 1] - viewers[i - 1]
 
             if (sum > max) {
                 answer = i
