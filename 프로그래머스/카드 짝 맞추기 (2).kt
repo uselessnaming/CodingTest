@@ -24,7 +24,7 @@ class PairMatching {
             val xToY = bfs(board, x.r, x.c, y.r, y.c)
 
             val sToY = bfs(board, sr, sc, y.r, y.c)
-            val yToX = bfs(board, y.r, y.c, x.r, x.c)
+            val yToX = xToY
 
             board[x.r][x.c] = NON_EXIST
             board[y.r][y.c] = NON_EXIST
