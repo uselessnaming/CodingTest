@@ -1,52 +1,41 @@
 package 프로그래머스
 
 class PairMatching {
-    private val dr = listOf(0, 0, -1, 1)
-    private val dc = listOf(1, -1, 0, 0)
-    private val pairs = mutableMapOf<Int, MutableList<Pair<Int, Int>>>()
+    private val dr = listOf(1, -1, 0, 0)
+    private val dc = listOf(0, 0, -1, 1)
+    private val pairs = mutableMapOf<Int, MutableList<Node>>()
 
     fun solution(board: Array<IntArray>, r: Int, c: Int): Int {
-        for (i in board.indices) {
-            for (j in board[i].indices) {
-                if (board[i][j] != NON_EXIST) {
-                    val number = board[i][j]
-                    if (!pairs.contains(number)) {
-                        pairs[number] = mutableListOf(i to j)
-                    } else {
-                        pairs[number]!!.add(i to j)
-                    }
-                }
-            }
-        }
+        setPairs(board)
 
         return dfs(board, r, c, mutableSetOf())
     }
 
-    private fun dfs(board: Array<IntArray>, r: Int, c: Int, used: MutableSet<Int>): Int {
-        if (used.size == pairs.size) return 0
-        var best = Int.MAX_VALUE
+    private fun dfs(board: Array<IntArray>, sr: Int, sc: Int, used: MutableSet<Int>): Int {
+        if (used.size == pairs.keys.size) return 0
+        var best = INF
 
-        for ((card, locs) in pairs) {
+        for ((card, pair) in pairs) {
             if (card in used) continue
 
-            val (loc1, loc2) = locs
+            val (x, y) = pair
 
-            val toFirst = bfs(board, r, c, loc1.first, loc1.second)
-            val toLast = bfs(board, loc1.first, loc1.second, loc2.first, loc2.second)
+            val sToX = bfs(board, sr, sc, x.r, x.c)
+            val xToY = bfs(board, x.r, x.c, y.r, y.c)
 
-            val toLFirst = bfs(board, r, c, loc2.first, loc2.second)
-            val toLLast = bfs(board, loc2.first, loc2.second, loc1.first, loc1.second)
+            val sToY = bfs(board, sr, sc, y.r, y.c)
+            val yToX = bfs(board, y.r, y.c, x.r, x.c)
 
-            board[loc1.first][loc1.second] = NON_EXIST
-            board[loc2.first][loc2.second] = NON_EXIST
+            board[x.r][x.c] = NON_EXIST
+            board[y.r][y.c] = NON_EXIST
             used.add(card)
 
-            best = minOf(best, toFirst + toLast + dfs(board, loc2.first, loc2.second, used) + 2,
-                        toLFirst + toLLast + dfs(board, loc1.first, loc1.second, used) + 2)
+            best = minOf(best, sToX + xToY + dfs(board, y.r, y.c, used) + 2,
+                sToY + yToX + dfs(board, x.r, x.c, used) + 2)
 
             used.remove(card)
-            board[loc1.first][loc1.second] = card
-            board[loc2.first][loc2.second] = card
+            board[x.r][x.c] = card
+            board[y.r][y.c] = card
         }
 
         return best
@@ -55,12 +44,12 @@ class PairMatching {
     private fun bfs(board: Array<IntArray>, sr: Int, sc: Int, tr: Int, tc: Int): Int {
         if (sr == tr && sc == tc) return 0
 
-        val visited = Array(board.size) { BooleanArray(board[0].size) }
         val deque = ArrayDeque<List<Int>>()
+        val visited = Array(board.size) { BooleanArray(board[0].size) }
         deque.add(listOf(sr, sc, 0))
         visited[sr][sc] = true
 
-        while (deque.isNotEmpty()) {
+        while(deque.isNotEmpty()) {
             val (r, c, cnt) = deque.removeFirst()
 
             for (i in dr.indices) {
@@ -74,22 +63,24 @@ class PairMatching {
                     deque.add(listOf(nr, nc, cnt + 1))
                 }
 
-                var jr = r
-                var jc = c
-                while (true) {
-                    val sr2 = jr + dr[i]
-                    val sc2 = jc + dc[i]
-                    if (!isIn(board, sr2, sc2)) break
+                var nnr = r
+                var nnc = c
 
-                    jr = sr2
-                    jc = sc2
-                    if (board[jr][jc] != NON_EXIST) break
+                while(true) {
+                    val a = nnr + dr[i]
+                    val b = nnc + dc[i]
+                    if (a !in board.indices || b !in board[0].indices) break
+
+                    nnr = a
+                    nnc = b
+                    if (board[nnr][nnc] != NON_EXIST) break
                 }
 
-                if (isAvailable(board, visited, jr, jc)) {
-                    if (jr == tr && jc == tc) return cnt + 1
-                    visited[jr][jc] = true
-                    deque.add(listOf(jr, jc, cnt + 1))
+                if (isAvailable(board, visited, nnr, nnc)) {
+                    if (nnr == tr && nnc == tc) return cnt + 1
+
+                    visited[nnr][nnc] = true
+                    deque.add(listOf(nnr, nnc, cnt + 1))
                 }
             }
         }
@@ -98,13 +89,31 @@ class PairMatching {
     }
 
     private fun isAvailable(board: Array<IntArray>, visited: Array<BooleanArray>, r: Int, c: Int): Boolean
-        = isIn(board, r, c) && !visited[r][c]
+        = r in board.indices && c in board[0].indices && !visited[r][c]
 
-    private fun isIn(board: Array<IntArray>, r: Int, c: Int): Boolean =
-        r in board.indices && c in board[0].indices
+    private fun setPairs(board: Array<IntArray>) {
+        for (i in board.indices) {
+            for (j in board[i].indices) {
+                val num = board[i][j]
+                if (num != NON_EXIST) {
+                    if (pairs.contains(num)) {
+                        pairs[num]!!.add(Node(i, j))
+                    } else {
+                        pairs[num] = mutableListOf(Node(i, j))
+                    }
+                }
+            }
+        }
+    }
+
+    data class Node(
+        val r: Int,
+        val c: Int
+    )
 
     companion object {
-        const val NOT_FOUND = -1
         const val NON_EXIST = 0
+        const val NOT_FOUND = -1
+        const val INF = Int.MAX_VALUE
     }
 }
