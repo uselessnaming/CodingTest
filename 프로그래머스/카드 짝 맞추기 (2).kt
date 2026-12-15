@@ -30,8 +30,10 @@ class PairMatching {
             board[y.r][y.c] = NON_EXIST
             used.add(card)
 
-            best = minOf(best, sToX + xToY + dfs(board, y.r, y.c, used) + 2,
-                sToY + yToX + dfs(board, x.r, x.c, used) + 2)
+            best = minOf(
+                best, sToX + xToY + dfs(board, y.r, y.c, used) + 2,
+                sToY + yToX + dfs(board, x.r, x.c, used) + 2
+            )
 
             used.remove(card)
             board[x.r][x.c] = card
@@ -49,7 +51,7 @@ class PairMatching {
         deque.add(listOf(sr, sc, 0))
         visited[sr][sc] = true
 
-        while(deque.isNotEmpty()) {
+        while (deque.isNotEmpty()) {
             val (r, c, cnt) = deque.removeFirst()
 
             for (i in dr.indices) {
@@ -66,7 +68,7 @@ class PairMatching {
                 var nnr = r
                 var nnc = c
 
-                while(true) {
+                while (true) {
                     val a = nnr + dr[i]
                     val b = nnc + dc[i]
                     if (a !in board.indices || b !in board[0].indices) break
@@ -88,8 +90,8 @@ class PairMatching {
         return NOT_FOUND
     }
 
-    private fun isAvailable(board: Array<IntArray>, visited: Array<BooleanArray>, r: Int, c: Int): Boolean
-        = r in board.indices && c in board[0].indices && !visited[r][c]
+    private fun isAvailable(board: Array<IntArray>, visited: Array<BooleanArray>, r: Int, c: Int): Boolean =
+        r in board.indices && c in board[0].indices && !visited[r][c]
 
     private fun setPairs(board: Array<IntArray>) {
         for (i in board.indices) {
