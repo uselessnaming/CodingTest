@@ -39,16 +39,15 @@ class ExchangeBracket {
     }
 
     private fun getIdx(p: String): Int {
-        var openCnt = 0
-        var closeCnt = 0
+        var balance = 0
 
         for (idx in p.indices) {
             if (p[idx] == OPEN_BRACKET) {
-                openCnt++
+                balance++
             } else {
-                closeCnt++
+                balance--
             }
-            if (openCnt == closeCnt) return idx
+            if (balance == 0) return idx
         }
 
         return -1
