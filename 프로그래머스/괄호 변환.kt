@@ -30,8 +30,8 @@ class ExchangeBracket {
         } else {
             val nv = OPEN_BRACKET + dfs(v) + CLOSE_BRACKET
             val nu = (if (u.length == 2) "" else u.substring(1, u.length - 1)).let {
-                it.toMutableList().map{
-                    if (it == CLOSE_BRACKET) OPEN_BRACKET else CLOSE_BRACKET
+                it.toMutableList().map{ ch ->
+                    if (ch == CLOSE_BRACKET) OPEN_BRACKET else CLOSE_BRACKET
                 }.joinToString("")
             }
             nv + nu
