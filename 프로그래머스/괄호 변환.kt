@@ -12,20 +12,7 @@ class ExchangeBracket {
         val u = p.take(pIdx + 1)
         val v = p.substring(pIdx + 1, p.length)
 
-        var depth = 0
-        for (ch in u) {
-            if (ch == OPEN_BRACKET) {
-                depth++
-            } else {
-                if (depth > 0) {
-                    depth--
-                } else {
-                    depth++
-                }
-            }
-        }
-
-        return if (depth == 0) {
+        return if (u.last() == CLOSE_BRACKET) {
             u + convert(v)
         } else {
             val nv = OPEN_BRACKET + convert(v) + CLOSE_BRACKET
