@@ -12,20 +12,20 @@ class ExchangeBracket {
         val u = p.take(pIdx + 1)
         val v = p.substring(pIdx + 1, p.length)
 
-        val stack = mutableListOf<Char>()
+        var depth = 0
         for (ch in u) {
             if (ch == OPEN_BRACKET) {
-                stack.add(ch)
+                depth++
             } else {
-                if (stack.isNotEmpty() && stack.last() == OPEN_BRACKET) {
-                    stack.removeAt(stack.lastIndex)
+                if (depth > 0) {
+                    depth--
                 } else {
-                    stack.add(ch)
+                    depth++
                 }
             }
         }
 
-        return if (stack.isEmpty()) {
+        return if (depth == 0) {
             u + dfs(v)
         } else {
             val nv = OPEN_BRACKET + dfs(v) + CLOSE_BRACKET
