@@ -2,13 +2,13 @@ package 프로그래머스
 
 class ExchangeBracket {
     fun solution(p: String): String {
-        return dfs(p)
+        return convert(p)
     }
 
-    private fun dfs(p: String): String {
+    private fun convert(p: String): String {
         if (p.isEmpty()) return p
 
-        val pIdx = getIdx(p)
+        val pIdx = splitIdx(p)
         val u = p.take(pIdx + 1)
         val v = p.substring(pIdx + 1, p.length)
 
@@ -26,9 +26,9 @@ class ExchangeBracket {
         }
 
         return if (depth == 0) {
-            u + dfs(v)
+            u + convert(v)
         } else {
-            val nv = OPEN_BRACKET + dfs(v) + CLOSE_BRACKET
+            val nv = OPEN_BRACKET + convert(v) + CLOSE_BRACKET
             val nu = (if (u.length == 2) "" else u.substring(1, u.length - 1)).let {
                 it.toMutableList().map{ ch ->
                     if (ch == CLOSE_BRACKET) OPEN_BRACKET else CLOSE_BRACKET
@@ -38,7 +38,7 @@ class ExchangeBracket {
         }
     }
 
-    private fun getIdx(p: String): Int {
+    private fun splitIdx(p: String): Int {
         var balance = 0
 
         for (idx in p.indices) {
