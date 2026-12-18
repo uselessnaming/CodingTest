@@ -14,7 +14,7 @@ class StringCompression {
 
         private fun zipS(s: String, len: Int) {
             val chunked = s.chunked(len)
-            var result = ""
+            val sb = StringBuilder()
             var bef = chunked.first()
             var cnt = 1
 
@@ -22,16 +22,17 @@ class StringCompression {
                 if (chunked[idx] == bef) {
                     cnt++
                 } else {
-                    result += if (cnt == 1) bef else "$cnt$bef"
+                    sb.append(if (cnt == 1) bef else "$cnt$bef")
                     cnt = 1
                     bef = chunked[idx]
                 }
             }
 
             if (cnt != 0) {
-                result += if (cnt == 1) bef else "$cnt$bef"
+                sb.append(if (cnt == 1) bef else "$cnt$bef")
             }
 
+            val result = sb.toString()
             if (result.length < answer.length) answer = result
         }
     }
