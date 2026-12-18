@@ -15,20 +15,20 @@ class StringCompression {
         private fun zipS(s: String, len: Int) {
             val chunked = s.chunked(len)
             val sb = StringBuilder()
-            var bef = chunked.first()
+            var prev = chunked.first()
             var cnt = 1
 
             for (idx in 1 until chunked.size) {
-                if (chunked[idx] == bef) {
+                if (chunked[idx] == prev) {
                     cnt++
                 } else {
-                    sb.append(if (cnt == 1) bef else "$cnt$bef")
+                    sb.append(if (cnt == 1) prev else "$cnt$prev")
                     cnt = 1
-                    bef = chunked[idx]
+                    prev = chunked[idx]
                 }
             }
 
-            sb.append(if (cnt == 1) bef else "$cnt$bef")
+            sb.append(if (cnt == 1) prev else "$cnt$prev")
 
             val result = sb.toString()
             if (result.length < answer.length) answer = result
