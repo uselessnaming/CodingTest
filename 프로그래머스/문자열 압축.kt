@@ -28,9 +28,7 @@ class StringCompression {
                 }
             }
 
-            if (cnt != 0) {
-                sb.append(if (cnt == 1) bef else "$cnt$bef")
-            }
+            sb.append(if (cnt == 1) bef else "$cnt$bef")
 
             val result = sb.toString()
             if (result.length < answer.length) answer = result
