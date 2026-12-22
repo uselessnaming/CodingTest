@@ -8,7 +8,6 @@ class LockAndKeySecond {
         val lockBumps = findLoc(lock, BUMP)
         var cur = findLoc(key, KEY)
 
-
         repeat(4) {
             for (dr in -(m - 1)..<n) {
                 for (dc in -(m - 1)..<n) {
@@ -33,13 +32,13 @@ class LockAndKeySecond {
         return result
     }
 
-    private fun moveKey(origin: List<Node>, dr: Int, dc: Int): List<Node>
-            = origin.map { Node(it.r + dr, it.c + dc) }
+    private fun moveKey(origin: List<Node>, dr: Int, dc: Int): HashSet<Node>
+            = origin.map { Node(it.r + dr, it.c + dc) }.toHashSet()
 
     private fun rotateKey(origin: List<Node>, n: Int): List<Node>
             = origin.map { Node(it.c, n - it.r - 1) }
 
-    private fun isFit(key: List<Node>, holes: List<Node>, bump: List<Node>)
+    private fun isFit(key: HashSet<Node>, holes: List<Node>, bump: List<Node>)
             = holes.all { it in key } && bump.none { it in key }
 
     data class Node(
