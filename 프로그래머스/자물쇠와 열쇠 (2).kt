@@ -10,8 +10,8 @@ class LockAndKeySecond {
 
 
         repeat(4) {
-            for (dr in -(m - 1)..(n - 1)) {
-                for (dc in -(m - 1)..(n -1)) {
+            for (dr in -(m - 1)..<n) {
+                for (dc in -(m - 1)..<n) {
                     val moved = moveKey(cur, dr, dc)
                     if (isFit(moved, holes, lockBumps)) return true
                 }
