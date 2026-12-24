@@ -14,7 +14,7 @@ class LyricsSearch {
         val map = hashMapOf<String, Int>()
         for ((idx, query) in queries.withIndex()) {
             if (!map.contains(query)) {
-                val type = query.startsWith("?")
+                val type = !query.startsWith("?")
                 val count = if (type) trie.count(query, 0) else reverseTrie.count(query.reversed(), 0)
                 map[query] = count
             }
