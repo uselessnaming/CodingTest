@@ -7,15 +7,15 @@ class LyricsSearch {
         val reverseTrie = Trie()
 
         for (word in words) {
-            trie.add(word, 0, 1)
-            reverseTrie.add(word, word.length - 1, -1)
+            trie.add(word, false)
+            reverseTrie.add(word, true)
         }
 
         val map = hashMapOf<String, Int>()
         for ((idx, query) in queries.withIndex()) {
             if (!map.contains(query)) {
-                val type = !query.startsWith("?")
-                val count = if (type) trie.count(query, 0) else reverseTrie.count(query.reversed(), 0)
+                val isSuffixWildcard = !query.startsWith("?")
+                val count = if (isSuffixWildcard) trie.count(query) else reverseTrie.count(query.reversed())
                 map[query] = count
             }
             answer[idx] = map[query]!!
@@ -25,28 +25,26 @@ class LyricsSearch {
     }
 
     class Trie() {
-        private var cnt = 0
+        private val lengthCount = hashMapOf<Int, Int>()
         private val children = hashMapOf<Char, Trie>()
 
-        fun add(word: String, idx: Int, dir: Int) {
-            if (idx < 0 || word.length == idx) {
-                cnt = 1
-                return
+        fun add(word: String, reversed: Boolean) {
+            var node = this
+            node.lengthCount.merge(word.length, 1, Int::plus)
+            for (k in word.indices) {
+                val ch = if (reversed) word[word.length - 1 - k] else word[k]
+                node = node.children.getOrPut(ch) { Trie() }
+                node.lengthCount.merge(word.length, 1, Int::plus)
             }
-
-            val cur = word[idx]
-            if (cur !in children) children[cur] = Trie()
-            children[cur]!!.add(word, idx + dir, dir)
         }
 
-        fun count(query: String, idx: Int): Int {
-            if (idx == query.length) return cnt
-            if (children.isEmpty()) return 0
-            if (query[idx] != '?') {
-                if (query[idx] !in children) return 0
-                return children[query[idx]]!!.count(query, idx + 1)
+        fun count(query: String): Int {
+            var node = this
+            for (ch in query) {
+                if (ch == '?') break
+                node = node.children[ch] ?: return 0
             }
-            return children.values.sumOf{ it.count(query, idx + 1) }
+            return node.lengthCount[query.length] ?: 0
         }
     }
 }
