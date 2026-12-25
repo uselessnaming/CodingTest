@@ -13,10 +13,9 @@ class LyricsSearch {
 
         val map = hashMapOf<String, Int>()
         for ((idx, query) in queries.withIndex()) {
-            if (!map.contains(query)) {
+            map.getOrPut(query) {
                 val isSuffixWildcard = !query.startsWith("?")
-                val count = if (isSuffixWildcard) trie.count(query) else reverseTrie.count(query.reversed())
-                map[query] = count
+                if (isSuffixWildcard) trie.count(query) else reverseTrie.count(query.reversed())
             }
             answer[idx] = map[query]!!
         }
