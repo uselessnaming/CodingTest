@@ -30,9 +30,9 @@ class BlockMoving {
             }
 
             val rotates = rotate(board, visited, cur)
-            for (rotate in rotates) {
-                visited[rotate.r][rotate.c][rotate.dir] = true
-                queue.add(rotate)
+            for (next in rotates) {
+                visited[next.r][next.c][next.dir] = true
+                queue.add(next)
             }
         }
 
